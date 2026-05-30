@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATM Machine</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0f172a;
+    }
+
+    .atm{
+      width:350px;
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:20px;
+      color:#0f172a;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      margin-bottom:10px;
+      border:none;
+      border-radius:8px;
+      background:#2563eb;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    .balance{
+      margin-top:15px;
+      font-size:20px;
+      font-weight:bold;
+      color:green;
+    }
+
+    .message{
+      margin-top:10px;
+      color:#dc2626;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="atm">
+    <h1>ATM Machine</h1>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <button onclick="depositMoney()">Deposit</button>
+
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <button onclick="checkBalance()">Check Balance</button>
+
+    <div class="balance" id="balanceText">
+      Balance: 1000
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+
+    let balance = 1000;
+
+    let amountInput = document.getElementById("amount");
+    let balanceText = document.getElementById("balanceText");
+    let message = document.getElementById("message");
+
+    function depositMoney(){
+
+      let amount = Number(amountInput.value);
+
+      if(amount <= 0){
+        message.innerHTML = "Enter Valid Amount";
+      }
+      else{
+        balance += amount;
+
+        balanceText.innerHTML = "Balance: " + balance;
+
+        message.innerHTML = amount + " Deposited Successfully";
+      }
+
+      amountInput.value = "";
+    }
+
+    // Withdraw Function
+    function withdrawMoney(){
+
+      let amount = Number(amountInput.value);
+
+      if(amount <= 0){
+        message.innerHTML = "Enter Valid Amount";
+      }
+      else if(amount > balance){
+        message.innerHTML = "Not Enough Balance";
+      }
+      else{
+        balance -= amount;
+
+        balanceText.innerHTML = "Balance: " + balance;
+
+        message.innerHTML = amount + " Withdraw Successfully";
+      }
+
+      amountInput.value = "";
+    }
+
+    function checkBalance(){
+
+      balanceText.innerHTML = "Balance: " + balance;
+
+      message.innerHTML = "Current Balance Shown";
+    }
+
+  </script>
+
+</body>
+</html>
